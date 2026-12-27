@@ -27,7 +27,7 @@ export const getLogLevel = (): LogLevel => {
         (typeof process !== "undefined" ? process.env?.LOG_LEVEL : undefined) ??
         (typeof import.meta !== "undefined" ? import.meta.env?.VITE_LOG_LEVEL : undefined);
 
-    return isLogLevel(configured) ? configured.toLowerCase() as LogLevel : "info";
+    return isLogLevel(configured) ? (configured.toLowerCase() as LogLevel) : "info";
 };
 
 const sanitizeValue = (value: unknown, seen: WeakSet<object>): unknown => {

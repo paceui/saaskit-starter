@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
-import { isAuthenticated } from "@/features/auth/authenticated.ts";
 
+import { isAuthenticated } from "@/features/auth/authenticated.ts";
 
 export const getSessionUserOrRedirect = createServerFn({ method: "GET" })
     .middleware([isAuthenticated])
