@@ -9,7 +9,6 @@ type FormPasswordInputProps<TForm extends AnyFormApi> = FormInputProps<TForm> & 
 export const FormPasswordInput = <TForm extends AnyFormApi>({
     prefix,
     suffix,
-    type,
     ...rest
 }: FormPasswordInputProps<TForm>) => {
     const [show, setShow] = useState(false);

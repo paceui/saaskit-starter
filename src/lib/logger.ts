@@ -87,8 +87,15 @@ const writeLog = (level: LogLevel, scope: string, message: string, context?: Log
     };
 
     const output = JSON.stringify(entry);
-    const method = level === "debug" ? console.debug : console[level];
-    method(output);
+    if (level === "debug") {
+        console.debug(output);
+    } else if (level === "info") {
+        console.info(output);
+    } else if (level === "warn") {
+        console.warn(output);
+    } else {
+        console.error(output);
+    }
 };
 
 export const createLogger = (scope = "app"): Logger => ({
