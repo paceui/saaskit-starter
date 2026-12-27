@@ -11,6 +11,7 @@ import { authClient } from "@/features/auth/client.ts";
 import { captureException } from "@/lib/error-tracking.ts";
 import { Links } from "@/lib/links.ts";
 import { logger } from "@/lib/logger.ts";
+import { incrementCounter } from "@/lib/metrics.ts";
 
 const log = logger.child("sign-in");
 
@@ -38,9 +39,11 @@ export const SignInForm = () => {
             startTransition(async () => {
                 const { data, error } = await authClient.signIn.email(value);
                 if (data) {
+                    incrementCounter("saaskit_form_submissions_total", { form: "sign-in", outcome: "success" });
                     log.info("Sign in succeeded");
                     await navigate({ to: Links.home });
                 } else if (error) {
+                    incrementCounter("saaskit_form_submissions_total", { form: "sign-in", outcome: "failure" });
                     captureException(new Error(error.message ?? "Sign in failed"), {
                         form: "sign-in",
                         code: error.code,

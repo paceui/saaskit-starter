@@ -7,7 +7,7 @@ import { getLogLevel, logger } from "@/lib/logger.ts";
 const authLogger = logger.child("auth");
 
 export const auth = betterAuth({
-    database: new Database("./sqlite.db"),
+    database: new Database(process.env.DATABASE_PATH ?? "./sqlite.db"),
     baseURL: process.env.BASE_URL,
     logger: {
         level: getLogLevel(),
