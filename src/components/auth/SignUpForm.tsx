@@ -3,24 +3,16 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { LoaderCircleIcon, MailIcon, UserIcon, UserPlusIcon } from "lucide-react";
 import { FormEvent, useTransition } from "react";
 import { toast } from "sonner";
-import { z } from "zod";
 
 import { FormInput, FormPasswordInput } from "@/components/forms";
 import { authClient } from "@/features/auth/client.ts";
+import { signUpSchema, type SignUpValues } from "@/features/auth/schemas.ts";
 import { captureException } from "@/lib/error-tracking.ts";
 import { Links } from "@/lib/links.ts";
 import { logger } from "@/lib/logger.ts";
 import { incrementCounter } from "@/lib/metrics.ts";
 
 const log = logger.child("sign-up");
-
-const schema = z.object({
-    name: z.string("Please enter your name.").trim().min(4, "Name must be at least 4 characters long."),
-    email: z.email("Please enter a valid email address."),
-    password: z.string("Please create a password.").trim().min(8, "Password must be at least 8 characters long."),
-});
-
-type Schema = z.infer<typeof schema>;
 
 export const SignUpForm = () => {
     const navigate = useNavigate();
@@ -31,10 +23,10 @@ export const SignUpForm = () => {
             name: "",
             email: "",
             password: "",
-        } as Schema,
+        } as SignUpValues,
         validationLogic: revalidateLogic(),
         validators: {
-            onDynamic: schema,
+            onDynamic: signUpSchema,
         },
         onSubmit: ({ value }) => {
             startTransition(async () => {
