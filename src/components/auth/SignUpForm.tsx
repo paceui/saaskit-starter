@@ -6,7 +6,7 @@ import { toast } from "sonner";
 
 import { FormInput, FormPasswordInput } from "@/components/forms";
 import { authClient } from "@/features/auth/client.ts";
-import { signUpSchema, type SignUpValues } from "@/features/auth/schemas.ts";
+import { type SignUpValues, signUpSchema } from "@/features/auth/schemas.ts";
 import { captureException } from "@/lib/error-tracking.ts";
 import { Links } from "@/lib/links.ts";
 import { logger } from "@/lib/logger.ts";
