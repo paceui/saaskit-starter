@@ -12,6 +12,7 @@ yarn.lock
 /server/build
 /public/build# Sentry Config File
 .env.sentry-build-plugin
+/coverage/
 /test-results/
 /playwright-report/
 /blob-report/
