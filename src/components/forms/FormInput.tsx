@@ -31,9 +31,8 @@ export const FormInput = <TForm extends AnyFormApi>({
 
     const errors = field.state.meta.errors[0];
 
-    const error = typeof errors === "object" ? errors.message : errors;
+    const error = typeof errors === "object" ? errors?.message : errors;
     const inputValue = String(field.state.value ?? "");
-    console.info();
 
     return (
         <>

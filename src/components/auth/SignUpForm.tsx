@@ -8,6 +8,9 @@ import { z } from "zod";
 import { FormInput, FormPasswordInput } from "@/components/forms";
 import { authClient } from "@/features/auth/client.ts";
 import { Links } from "@/lib/links.ts";
+import { logger } from "@/lib/logger.ts";
+
+const log = logger.child("sign-up");
 
 const schema = z.object({
     name: z.string("Please enter your name.").trim().min(4, "Name must be at least 4 characters long."),
@@ -39,7 +42,11 @@ export const SignUpForm = () => {
 
                     await navigate({ to: Links.signIn });
                 } else if (error) {
-                    console.info(error);
+                    log.error("Sign up failed", {
+                        code: error.code,
+                        status: error.status,
+                        message: error.message,
+                    });
                     if (error.code === "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL") {
                         form.setErrorMap({
                             onDynamic: {

@@ -9,6 +9,9 @@ import { FormInput } from "@/components/forms/FormInput.tsx";
 import { FormPasswordInput } from "@/components/forms/FormPasswordInput.tsx";
 import { authClient } from "@/features/auth/client.ts";
 import { Links } from "@/lib/links.ts";
+import { logger } from "@/lib/logger.ts";
+
+const log = logger.child("sign-in");
 
 const schema = z.object({
     email: z.email("Please enter a valid email address."),
@@ -36,6 +39,11 @@ export const SignInForm = () => {
                 if (data) {
                     await navigate({ to: Links.home });
                 } else if (error) {
+                    log.error("Sign in failed", {
+                        code: error.code,
+                        status: error.status,
+                        message: error.message,
+                    });
                     if (error.code === "INVALID_EMAIL") {
                         form.setErrorMap({
                             onDynamic: {
