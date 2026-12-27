@@ -28,8 +28,8 @@ export const SignInForm = () => {
 
     const form = useForm({
         defaultValues: {
-            email: "test@user.com",
-            password: "password",
+            email: "",
+            password: "",
         } as Schema,
         validationLogic: revalidateLogic(),
         validators: {

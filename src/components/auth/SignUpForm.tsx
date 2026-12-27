@@ -28,9 +28,9 @@ export const SignUpForm = () => {
 
     const form = useForm({
         defaultValues: {
-            name: "User 1",
-            email: "test@user.com",
-            password: "password",
+            name: "",
+            email: "",
+            password: "",
         } as Schema,
         validationLogic: revalidateLogic(),
         validators: {
