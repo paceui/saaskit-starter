@@ -4,9 +4,13 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
 
+import { RouteError } from "@/components/RouteError.tsx";
+import { RouteNotFound } from "@/components/RouteNotFound.tsx";
 import appCss from "@/styles/app.css?url";
 
 export const Route = createRootRoute({
+    errorComponent: RouteError,
+    notFoundComponent: RouteNotFound,
     head: () => ({
         meta: [
             {
