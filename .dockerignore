@@ -1,0 +1,15 @@
+node_modules
+.output
+.nitro
+.git
+.github
+.idea
+.vscode
+.env
+.env.*
+!.env.example
+coverage
+dist
+sqlite.db
+*.log
+.DS_Store
