@@ -13,6 +13,7 @@
         "test:coverage": "vitest run --coverage"
     },
     "dependencies": {
+        "@sentry/react": "^11.29.0",
         "@tanstack/react-form": "^1.27.4",
         "@tanstack/react-router": "^1.141.4",
         "@tanstack/react-router-devtools": "^1.141.4",

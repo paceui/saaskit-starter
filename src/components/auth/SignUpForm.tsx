@@ -7,6 +7,7 @@ import { z } from "zod";
 
 import { FormInput, FormPasswordInput } from "@/components/forms";
 import { authClient } from "@/features/auth/client.ts";
+import { captureException } from "@/lib/error-tracking.ts";
 import { Links } from "@/lib/links.ts";
 import { logger } from "@/lib/logger.ts";
 
@@ -38,14 +39,15 @@ export const SignUpForm = () => {
             startTransition(async () => {
                 const { data, error } = await authClient.signUp.email(value);
                 if (data) {
+                    log.info("Sign up succeeded");
                     toast.success("You're all set! Please log in to get started.");
 
                     await navigate({ to: Links.signIn });
                 } else if (error) {
-                    log.error("Sign up failed", {
+                    captureException(new Error(error.message ?? error.statusText ?? "Sign up failed"), {
+                        form: "sign-up",
                         code: error.code,
                         status: error.status,
-                        message: error.message,
                     });
                     if (error.code === "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL") {
                         form.setErrorMap({

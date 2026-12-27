@@ -8,6 +8,7 @@ import { z } from "zod";
 import { FormInput } from "@/components/forms/FormInput.tsx";
 import { FormPasswordInput } from "@/components/forms/FormPasswordInput.tsx";
 import { authClient } from "@/features/auth/client.ts";
+import { captureException } from "@/lib/error-tracking.ts";
 import { Links } from "@/lib/links.ts";
 import { logger } from "@/lib/logger.ts";
 
@@ -37,12 +38,13 @@ export const SignInForm = () => {
             startTransition(async () => {
                 const { data, error } = await authClient.signIn.email(value);
                 if (data) {
+                    log.info("Sign in succeeded");
                     await navigate({ to: Links.home });
                 } else if (error) {
-                    log.error("Sign in failed", {
+                    captureException(new Error(error.message ?? "Sign in failed"), {
+                        form: "sign-in",
                         code: error.code,
                         status: error.status,
-                        message: error.message,
                     });
                     if (error.code === "INVALID_EMAIL") {
                         form.setErrorMap({
